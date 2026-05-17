@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --black: #15141b;
+  --white: #edecee;
+  --gray: #6d6d6d;
+  --purple: #a277ff;
+  --purple-fading: #3d375e7f;
+  --green: #61ffca;
+  --orange: #ffca85;
+  --pink: #f694ff;
+  --blue: #82e2ff;
+  --red: #ff6767;
+}
+
+body {
+  color: var(--white);
+  background-color: var(--black);
+}
