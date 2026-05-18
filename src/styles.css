@@ -21,6 +21,12 @@
 }
 
 body {
-  color: var(--white);
-  background-color: var(--black);
+  color: var(--color-white);
+  background-color: var(--color-background);
+}
+
+@layer utilities {
+  .link-button-primary {
+    @apply text-sm font-bold rounded-xl py-2 px-4 bg-primary text-background;
+  }
 }
