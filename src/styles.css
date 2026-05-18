@@ -15,6 +15,7 @@
   --color-white: var(--white);
   --color-muted: var(--gray);
   --color-primary: var(--green);
+  --color-primary-dark: var(--green-dark);
   --color-secondary: var(--purple);
 }
 
