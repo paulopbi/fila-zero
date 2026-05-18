@@ -11,6 +11,13 @@
   --pink: #f694ff;
   --blue: #82e2ff;
   --red: #ff6767;
+
+  --color-background: var(--black);
+  --color-foreground: var(--purple-fading);
+  --color-white: var(--white);
+  --color-muted: var(--gray);
+  --color-primary: var(--green);
+  --color-secondary: var(--purple);
 }
 
 body {
