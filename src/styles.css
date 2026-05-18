@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --black: #15141b;
-  --white: #edecee;
-  --gray: #6d6d6d;
-  --purple: #a277ff;
-  --purple-fading: #3d375e7f;
-  --green: #61ffca;
-  --orange: #ffca85;
-  --pink: #f694ff;
-  --blue: #82e2ff;
-  --red: #ff6767;
+  --black: hsl(249 14.9% 9.2%);
+  --white: hsl(270 5.6% 92.9%);
+  --gray: hsl(0 0% 42.7%);
+  --purple: hsl(259 100% 73.3%);
+  --purple-fading: hsla(249 26.2% 29.2% / 0.5);
+  --green: hsl(160 100% 69%);
+  --green-dark: hsl(160 80% 50%);
+  --red: hsl(0 100% 70.2%);
 
   --color-background: var(--black);
   --color-foreground: var(--purple-fading);
