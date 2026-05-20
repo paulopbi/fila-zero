@@ -26,6 +26,7 @@ export default function Button({
   };
   const variants = {
     default: "bg-primary text-background hover:bg-primary/60",
+    info: "bg-sky-300 text-sky-900 hover:bg-sky-300/60",
     outline: "border border-muted bg-transparent text-muted",
     secondary: "bg-slate-700 text-slate-200",
     ghost: "bg-transparent hover:bg-slate-700 hover:text-white",
