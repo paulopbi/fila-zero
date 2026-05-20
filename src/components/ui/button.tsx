@@ -1,5 +1,6 @@
 export type ButtonVariants =
   | "default"
+  | "info"
   | "secondary"
   | "ghost"
   | "destructive"
