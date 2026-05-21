@@ -1,27 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --black: hsl(249 14.9% 9.2%);
-  --white: hsl(270, 6%, 93%);
-  --white-muted: hsl(270 6% 85%);
-  --gray: hsl(0, 0%, 57%);
-  --purple: hsl(259 100% 73.3%);
-  --purple-fading: hsla(249 26.2% 29.2% / 0.5);
-  --green: hsl(160 100% 69%);
-  --green-dark: hsl(160 90% 30%);
-  --red: hsl(0 100% 70.2%);
+  --aura-black: hsl(247 25% 6%);
+  --aura-dark: hsl(248 25% 11%);
+  --aura-gray: hsl(247 16% 18%);
+  --aura-border: hsl(247 16% 24%);
 
-  --color-background: var(--black);
-  --color-foreground: var(--purple-fading);
-  --color-white: var(--white);
-  --color-muted: var(--white-muted);
-  --color-commentary: var(--gray);
-  --color-primary: var(--green);
-  --color-primary-dark: var(--green-dark);
-  --color-secondary: var(--purple);
+  --aura-white: hsl(240 40% 97%);
+  --aura-muted: hsl(244 14% 67%);
+  --aura-comment: hsl(245 10% 50%);
+
+  --aura-purple: hsl(272 91% 72%);
+  --aura-magenta: hsl(330 94% 73%);
+  --aura-green: hsl(135 77% 68%);
+  --aura-orange: hsl(27 94% 71%);
+  --aura-cyan: hsl(186 86% 72%);
+
+  --color-background: var(--aura-black);
+  --color-surface: var(--aura-dark);
+  --color-surface-hover: var(--aura-gray);
+  --color-border-subtitle: var(--aura-border);
+
+  --color-foreground: var(--aura-white);
+  --color-muted: var(--aura-muted);
+  --color-commentary: var(--aura-comment);
+
+  --color-primary: var(--aura-purple);
+  --color-secondary: var(--aura-magenta);
+  --color-success: var(--aura-green);
+  --color-warning: var(--aura-orange);
+  --color-info: var(--aura-cyan);
 }
 
 body {
-  color: var(--color-white);
+  color: var(--color-foreground);
   background-color: var(--color-background);
+  font-family:
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
