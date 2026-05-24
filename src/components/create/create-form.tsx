@@ -9,7 +9,7 @@ import {
 
 export default function CreateForm() {
   return (
-    <>
+    <section className="flex flex-col gap-5">
       {/*title*/}
       <FormField>
         <FormFieldLabel htmlFor="subject">Título</FormFieldLabel>
@@ -28,7 +28,7 @@ export default function CreateForm() {
         <FormFieldTextarea
           required
           minLength={3}
-          placeholder="O que aconteceu? Explique o 'bug' aqui..."
+          placeholder="O que aconteceu? Explique mais sobre o seu problema aqui..."
           rows={6}
           id="description"
           name="description"
@@ -40,7 +40,7 @@ export default function CreateForm() {
         <FormFieldLabel htmlFor="priority">Prioridade</FormFieldLabel>
         <FormFieldSelect defaultValue="" id="priority" name="priority" required>
           <option value="" disabled hidden>
-            É urgente ou pode esperar ?
+            Qual o nível de prioridade ?
           </option>
           <FormFieldOption value="low">Baixa</FormFieldOption>
           <FormFieldOption value="medium">Média</FormFieldOption>
@@ -59,6 +59,6 @@ export default function CreateForm() {
           <FormFieldOption value="closed">Fechado</FormFieldOption>
         </FormFieldSelect>
       </FormField>
-    </>
+    </section>
   );
 }
