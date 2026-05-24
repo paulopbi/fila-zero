@@ -20,17 +20,18 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "text-sm font-bold rounded-md transition-colors duration-200";
+    "text-sm font-bold rounded-md transition-colors duration-200 flex gap-2 items-center justify-center";
   const sizes = {
     sm: "py-1 px-2",
     md: "py-1.5 px-4",
   };
   const variants = {
-    default: "bg-primary text-background hover:bg-primary/60",
+    default: "bg-primary text-background hover:bg-primary/50",
+    secondary: "bg-secondary text-background hover:bg-secondary/50",
     info: "bg-sky-300 text-sky-900 hover:bg-sky-300/60",
     outline: "border border-muted bg-transparent text-muted",
-    secondary: "bg-slate-700 text-slate-200",
-    ghost: "bg-transparent hover:bg-slate-700 hover:text-white",
+    ghost:
+      "bg-transparent hover:bg-primary text-foreground hover:text-background",
     destructive: "bg-red-300 text-red-900 hover:bg-red-300/60",
   };
   return (
