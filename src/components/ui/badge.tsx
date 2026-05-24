@@ -1,4 +1,10 @@
-type BadgeVariant = "default" | "destructive" | "secondary" | "outline";
+type BadgeVariant =
+  | "default"
+  | "success"
+  | "destructive"
+  | "secondary"
+  | "outline"
+  | "ghost";
 type BadgeSize = "sm" | "md";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -11,14 +17,19 @@ export function Badge({
   className,
   variant = "default",
   size = "sm",
+  ...props
 }: BadgeProps) {
   const baseStyles =
-    "inline-flex items-center justify-center gap-2 text-sm rounded-full font-bold capitalize text-pretty";
+    "inline-flex items-center justify-center gap-2 text-sm rounded-full font-medium text-pretty";
   const variants = {
-    default: "bg-white text-background",
-    destructive: "bg-red-900 text-red-100",
+    default: "bg-surface-hover border border-border-subtitle text-foreground",
+    secondary: "bg-secondary text-background hover:bg-secondary/50",
+    success: "bg-lime-800 text-lime-100",
+    destructive: "bg-rose-800 text-rose-100",
+    warning: "bg-orange-800 text-orange-100",
     outline: "border border-muted bg-transparent text-muted",
-    secondary: "bg-slate-700 text-slate-200",
+    ghost:
+      "bg-transparent hover:bg-primary text-foreground hover:text-background",
   };
   const sizes = {
     sm: "px-3 py-1",
@@ -27,6 +38,7 @@ export function Badge({
   return (
     <span
       className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className ?? ""}`}
+      {...props}
     >
       {children}
     </span>
