@@ -7,5 +7,5 @@ export type APIResponseData = {
   description: string;
   priority: TicketPriority;
   status: TicketStatus;
-  created_at: Date;
+  created_at: string;
 };
