@@ -1,10 +1,10 @@
 export const priorityContent = {
-  low: "baixo",
-  medium: "médio",
-  high: "alto",
+  low: "Baixo",
+  medium: "Médio",
+  high: "Alto",
 } as const;
 
 export const statusContent = {
-  opened: "aberto",
-  closed: "fechado",
+  opened: "Aberto",
+  closed: "Fechado",
 } as const;
