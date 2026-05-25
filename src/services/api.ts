@@ -32,3 +32,24 @@ export const createTicket = async (url: string, data: CreateTicketPayload) => {
   const request = await fetch(url, config);
   return request;
 };
+
+export const getOneTicket = async (url: string) => {
+  const request = await fetch(url);
+  if (!request.ok) throw new Error("Não foi possível acessar esse dado!");
+
+  const response = await request.json();
+  return response;
+};
+
+export const deleteOneTicket = async (url: string) => {
+  const request = await fetch(url, {
+    method: "DELETE",
+  });
+
+  if (!request.ok)
+    throw new Error(
+      `Erro ao deletar o ticket, status do erro ${request.status}`,
+    );
+
+  console.log("item deletado");
+};
