@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { APIResponseData } from "#/@types";
 import ErrorContainer from "#/components/error/error-container";
 import HomeCard from "#/components/home/card-home";
-import Heading from "#/components/home/heading";
-import NotFoundHome from "#/components/home/not-found-home";
+import HomeHeading from "#/components/home/home-heading";
 import Container from "#/components/ui/container";
 import { API_ENDPOINT, getData } from "#/services/api";
 
@@ -20,10 +19,7 @@ function Home() {
   return (
     <Container>
       {/*top*/}
-      <Heading />
-
-      {/*without data*/}
-      {!hasTicket && <NotFoundHome />}
+      <HomeHeading />
 
       {/*with data*/}
       {hasTicket &&
