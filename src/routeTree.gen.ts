@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CriarIndexRouteImport } from './routes/criar/index'
+import { Route as TicketTicketIdRouteImport } from './routes/ticket/$ticketId'
+import { Route as EditarTicketIdRouteImport } from './routes/editar/$ticketId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,30 +24,48 @@ const CriarIndexRoute = CriarIndexRouteImport.update({
   path: '/criar/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TicketTicketIdRoute = TicketTicketIdRouteImport.update({
+  id: '/ticket/$ticketId',
+  path: '/ticket/$ticketId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditarTicketIdRoute = EditarTicketIdRouteImport.update({
+  id: '/editar/$ticketId',
+  path: '/editar/$ticketId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/editar/$ticketId': typeof EditarTicketIdRoute
+  '/ticket/$ticketId': typeof TicketTicketIdRoute
   '/criar/': typeof CriarIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/editar/$ticketId': typeof EditarTicketIdRoute
+  '/ticket/$ticketId': typeof TicketTicketIdRoute
   '/criar': typeof CriarIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/editar/$ticketId': typeof EditarTicketIdRoute
+  '/ticket/$ticketId': typeof TicketTicketIdRoute
   '/criar/': typeof CriarIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/criar/'
+  fullPaths: '/' | '/editar/$ticketId' | '/ticket/$ticketId' | '/criar/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/criar'
-  id: '__root__' | '/' | '/criar/'
+  to: '/' | '/editar/$ticketId' | '/ticket/$ticketId' | '/criar'
+  id: '__root__' | '/' | '/editar/$ticketId' | '/ticket/$ticketId' | '/criar/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EditarTicketIdRoute: typeof EditarTicketIdRoute
+  TicketTicketIdRoute: typeof TicketTicketIdRoute
   CriarIndexRoute: typeof CriarIndexRoute
 }
 
@@ -65,11 +85,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CriarIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ticket/$ticketId': {
+      id: '/ticket/$ticketId'
+      path: '/ticket/$ticketId'
+      fullPath: '/ticket/$ticketId'
+      preLoaderRoute: typeof TicketTicketIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editar/$ticketId': {
+      id: '/editar/$ticketId'
+      path: '/editar/$ticketId'
+      fullPath: '/editar/$ticketId'
+      preLoaderRoute: typeof EditarTicketIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EditarTicketIdRoute: EditarTicketIdRoute,
+  TicketTicketIdRoute: TicketTicketIdRoute,
   CriarIndexRoute: CriarIndexRoute,
 }
 export const routeTree = rootRouteImport
