@@ -1,4 +1,4 @@
-import { Send } from "lucide-react";
+import { CirclePlus } from "lucide-react";
 import Button from "#/components/ui/button";
 
 export default function CreateAction() {
@@ -8,7 +8,7 @@ export default function CreateAction() {
       className="w-full mt-4 flex items-center justify-center gap-2 cursor-pointer"
       size="md"
     >
-      Enviar <Send size={19} />
+      Criar <CirclePlus size={19} />
     </Button>
   );
 }

@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import CreateAction from "#/components/create/create-action";
-import CreateForm from "#/components/create/create-form";
+import HeadingRoute from "#/components/heading-route";
 import Container from "#/components/ui/container";
+import FormField from "#/components/ui/formfield";
 import ReturnLink from "#/components/ui/return-link";
 import { API_ENDPOINT, createTicket } from "#/services/api";
 
@@ -33,10 +34,13 @@ function RouteComponent() {
         {/*return*/}
         <ReturnLink className="size-fit" />
 
+        {/*heading title*/}
+        <HeadingRoute title="Criar Chamado" />
+
         {/*form*/}
         <form action={handleSubmit}>
-          {/*create*/}
-          <CreateForm />
+          {/*edit form*/}
+          <FormField />
           {/*submit*/}
           <CreateAction />
         </form>
