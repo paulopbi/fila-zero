@@ -15,7 +15,7 @@ function RouteComponent() {
   const ticketData = Route.useLoaderData();
 
   return (
-    <Container className="grid place-items-center min-h-dvh">
+    <Container className="grid place-items-center min-h-dvh py-10">
       <TicketContent {...ticketData} />
     </Container>
   );
