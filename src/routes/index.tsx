@@ -3,6 +3,7 @@ import type { APIResponseData } from "#/@types";
 import ErrorContainer from "#/components/error/error-container";
 import HomeCard from "#/components/home/home-card";
 import HomeHeader from "#/components/home/home-header";
+import HomeWithoutTicket from "#/components/home/home-without-ticket";
 import Container from "#/components/ui/container";
 import { API_ENDPOINT, getData } from "#/services/api";
 
@@ -19,6 +20,9 @@ function Home() {
   return (
     <Container>
       <HomeHeader />
+
+      {/*without data*/}
+      {!hasTicket && <HomeWithoutTicket />}
 
       {/*with data*/}
       {hasTicket &&
