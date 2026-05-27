@@ -9,7 +9,7 @@ export function MessageAlert({
   ...props
 }: MessageAlertProps) {
   const baseStyles =
-    "p-4 rounded-md w-full inline-block font-bold text-center text-balance text-sm md:text-base";
+    "px-4 py-3 rounded-md w-full inline-block font-bold text-center text-balance text-sm md:text-base";
   const variants = {
     danger: "bg-red-200 text-red-900",
     info: "bg-blue-200 text-blue-900",
