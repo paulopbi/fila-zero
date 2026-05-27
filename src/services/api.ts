@@ -1,22 +1,20 @@
-interface TicketPayload {
-  subject: string;
-  description: string;
-  priority: string;
-  status: string;
-}
+import type { TicketPayload } from "#/@types";
 
 export const API_ENDPOINT = "http://localhost:3001";
 
 export const getData = async <T>(url: string): Promise<T> => {
   const request = await fetch(url);
 
-  if (!request.ok) throw new Error("Algo deu errado ao buscar os dados!");
+  if (!request.ok)
+    throw new Error(
+      `Algo deu errado ao buscar os dados, erro: ${request.status}`,
+    );
 
   return await request.json();
 };
 
 export const createTicket = async (url: string, data: TicketPayload) => {
-  const config: RequestInit = {
+  const request = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -28,17 +26,25 @@ export const createTicket = async (url: string, data: TicketPayload) => {
       status: data.status,
       created_at: new Date(),
     }),
-  };
-  const request = await fetch(url, config);
+  });
+
+  if (!request.ok)
+    throw new Error(
+      `Algo deu errado ao criar o chamado, erro: ${request.status}`,
+    );
+
   return request;
 };
 
-export const getOneTicket = async (url: string) => {
+export const getOneTicket = async <T>(url: string): Promise<T> => {
   const request = await fetch(url);
-  if (!request.ok) throw new Error("Não foi possível acessar esse dado!");
 
-  const response = await request.json();
-  return response;
+  if (!request.ok)
+    throw new Error(
+      `Não foi possível acessar esse dado, erro: ${request.status}`,
+    );
+
+  return await request.json();
 };
 
 export const deleteOneTicket = async (url: string) => {
@@ -48,10 +54,10 @@ export const deleteOneTicket = async (url: string) => {
 
   if (!request.ok)
     throw new Error(
-      `Erro ao deletar o ticket, status do erro ${request.status}`,
+      `Algo deu errado ao deletar o chamado, erro: ${request.status}`,
     );
 
-  console.log("item deletado");
+  return request;
 };
 
 export const updateOneTicket = async (url: string, data: TicketPayload) => {
@@ -73,4 +79,6 @@ export const updateOneTicket = async (url: string, data: TicketPayload) => {
     throw new Error(
       `Algo deu errado ao editar o chamado, erro: ${request.status}`,
     );
+
+  return request;
 };
