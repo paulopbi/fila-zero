@@ -4,7 +4,7 @@ export function Card({
   ...props
 }: React.ComponentProps<"div">) {
   const baseStyles =
-    "bg-surface border border-border-subtitle px-4 py-8 rounded-md transition-all overflow-hidden";
+    "bg-surface border border-border-subtitle p-5 rounded-md transition-all overflow-hidden";
   return (
     <div className={`${baseStyles} ${className ?? ""}`} {...props}>
       {children}
@@ -45,7 +45,7 @@ export function CardDate({
   className,
   ...props
 }: React.ComponentProps<"span">) {
-  const baseStyles = "text-muted text-sm text-right";
+  const baseStyles = "text-muted text-sm";
   return (
     <span className={`${baseStyles} ${className ?? ""}`} {...props}>
       {children}
@@ -58,10 +58,63 @@ export function CardID({
   className,
   ...props
 }: React.ComponentProps<"span">) {
-  const baseStyles = "text-muted text-sm font-normal";
+  const baseStyles = "text-muted text-sm";
   return (
     <span className={`${baseStyles} ${className ?? ""}`} {...props}>
       {children}
     </span>
+  );
+}
+
+export function CardHeader({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  const baseStyles = "flex items-center justify-between gap-4";
+  return (
+    <div className={`${baseStyles} ${className ?? ""}`} {...props}>
+      {children}
+    </div>
+  );
+}
+
+export function CardContent({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  const baseStyles = "flex flex-col gap-2";
+  return (
+    <div className={`${baseStyles} ${className ?? ""}`} {...props}>
+      {children}
+    </div>
+  );
+}
+
+export function CardBadges({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  const baseStyles = "flex flex-wrap items-center justify-start gap-2";
+
+  return (
+    <div className={`${baseStyles} ${className ?? ""}`} {...props}>
+      {children}
+    </div>
+  );
+}
+
+export function CardFooter({
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  const baseStyles = "flex flex-wrap items-center justify-start gap-2";
+  return (
+    <div className={`${baseStyles} ${className ?? ""}`} {...props}>
+      {children}
+    </div>
   );
 }
