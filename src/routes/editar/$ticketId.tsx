@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import EditAction from "#/components/edit/edit-action";
 import ErrorContainer from "#/components/error/error-container";
-import HeadingRoute from "#/components/heading-route";
+import HeadingRoute from "#/components/route-header";
 import Container from "#/components/ui/container";
 import FormField from "#/components/ui/formfield";
 import ReturnLink from "#/components/ui/return-link";
@@ -16,7 +16,15 @@ function RouteComponent() {
   const { ticketId } = Route.useParams();
   const Navigate = useNavigate();
 
-  const editTicket = async (formData: FormData) => {
+  const handleEditTicket = async (formData: FormData) => {
+    if (!formData) {
+      window.alert(
+        "Algo deu errado ao processar os dados, tente novamente mais tarde!",
+      );
+      return;
+    }
+
+    const editEndpoint = `${API_ENDPOINT}/tickets/${ticketId}`;
     const data = {
       subject: String(formData.get("subject")),
       description: String(formData.get("description")),
@@ -24,23 +32,19 @@ function RouteComponent() {
       status: String(formData.get("status")),
     };
 
-    await updateOneTicket(`${API_ENDPOINT}/tickets/${ticketId}`, data);
+    await updateOneTicket(editEndpoint, data);
 
     Navigate({ to: "/" });
   };
+
   return (
     <Container className="grid place-items-center min-h-dvh">
-      <div className="w-full max-w-1/2 mx-auto flex flex-col gap-4">
-        {/*return*/}
-        <ReturnLink className="size-fit" />
-
-        {/*heading title*/}
+      <div className="w-full max-w-137 mx-auto flex flex-col gap-6">
+        <ReturnLink />
         <HeadingRoute title="Editar Chamado" />
 
-        <form action={editTicket}>
-          {/*create form*/}
+        <form action={handleEditTicket}>
           <FormField />
-          {/*submit*/}
           <EditAction />
         </form>
       </div>
