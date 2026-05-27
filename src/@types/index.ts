@@ -9,3 +9,10 @@ export type APIResponseData = {
   status: TicketStatus;
   created_at: string;
 };
+
+export interface TicketPayload {
+  subject: string;
+  description: string;
+  priority: string;
+  status: string;
+}
