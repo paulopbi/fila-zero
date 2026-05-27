@@ -1,18 +1,25 @@
-import { Link, useNavigate } from "@tanstack/react-router";
-import { Edit, Trash2 } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
 import type { APIResponseData } from "#/@types";
+import HeadingRoute from "#/components/route-header";
 import { Badge } from "#/components/ui/badge";
-import Button from "#/components/ui/button";
+
 import {
   Card,
+  CardBadges,
+  CardContent,
   CardDate,
   CardDescription,
+  CardFooter,
+  CardHeader,
+  CardID,
   CardTitle,
 } from "#/components/ui/card";
 import ReturnLink from "#/components/ui/return-link";
 import { API_ENDPOINT, deleteOneTicket } from "#/services/api";
 import { priorityContent, statusContent } from "#/utils/dictionaries";
 import { formatDate } from "#/utils/formatDate";
+import TicketDeleteAction from "./ticket-delete-action";
+import TicketEditAction from "./ticket-edit-action";
 
 export default function TicketContent({
   id,
@@ -24,13 +31,13 @@ export default function TicketContent({
 }: APIResponseData) {
   const Navigate = useNavigate();
 
-  const deleteTicket = async () => {
+  const handleDelete = async () => {
     const prompt = window.confirm(
       "Tem certeza que deseja excluir esse chamado ?",
     );
 
     if (prompt.valueOf()) {
-      deleteOneTicket(`${API_ENDPOINT}/tickets/${id}`);
+      await deleteOneTicket(`${API_ENDPOINT}/tickets/${id}`);
       Navigate({ to: "/" });
       return;
     }
@@ -39,51 +46,32 @@ export default function TicketContent({
 
   return (
     <section className="flex flex-col gap-6 min-w-112.5">
-      {/*return*/}
-      <div>
-        <ReturnLink />
-      </div>
+      <ReturnLink />
+      <HeadingRoute title="Detalhes do Chamado" />
 
-      {/*card content*/}
-      <Card>
-        <article className="flex flex-col gap-4 w-full">
-          {/*heading*/}
-          <div className="inline-flex flex-col gap-2">
-            <CardDate>Data de criação: {formatDate(created_at)}</CardDate>
-            <CardTitle>{subject}</CardTitle>
-            <CardDescription>{description}</CardDescription>
-          </div>
+      <Card className="flex flex-col gap-6">
+        <CardHeader>
+          <CardID>ID: {id}</CardID>
+          <CardDate>Criado em: {formatDate(created_at)}</CardDate>
+        </CardHeader>
 
-          {/*badges*/}
-          <div className="flex items-center justify-start gap-2 flex-wrap">
+        {/*middle*/}
+        <CardContent>
+          <CardTitle>{subject}</CardTitle>
+          <CardDescription className="line-clamp-none">
+            {description}
+          </CardDescription>
+
+          <CardBadges className="mt-2">
             <Badge>{priorityContent[priority]}</Badge>
             <Badge>{statusContent[status]}</Badge>
-          </div>
+          </CardBadges>
+        </CardContent>
 
-          {/*actions*/}
-          <div className="flex flex-wrap items-center justify-between gap-6 w-full">
-            {/*edit*/}
-            <Button variant="info" size="md" className="flex-1">
-              <Link
-                to="/editar/$ticketId"
-                params={{ ticketId: id }}
-                className="cursor-pointer flex items-center justify-center gap-2 size-full"
-              >
-                Editar <Edit size={20} />
-              </Link>
-            </Button>
-
-            {/*delete*/}
-            <Button
-              className="flex-1 cursor-pointer"
-              variant="destructive"
-              size="md"
-              onClick={deleteTicket}
-            >
-              Excluir <Trash2 size={20} />
-            </Button>
-          </div>
-        </article>
+        <CardFooter className="gap-4">
+          <TicketEditAction routeId={id} />
+          <TicketDeleteAction handleDelete={handleDelete} />
+        </CardFooter>
       </Card>
     </section>
   );
