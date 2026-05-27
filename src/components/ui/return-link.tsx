@@ -6,7 +6,7 @@ export default function ReturnLink({
   ...props
 }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const baseStyles =
-    "border p-2 rounded-full inline-flex items-center justify-center gap-2 bg-surface text-foreground hover:text-primary transition-colors";
+    "size-10 border border-border-subtitle p-2 rounded-full flex items-center justify-center gap-2 bg-surface text-foreground hover:text-primary hover:scale-[105%] transition-all";
   return (
     <Link to="/" className={`${baseStyles} ${className ?? ""}`} {...props}>
       <ArrowLeft size={20} />
