@@ -22,7 +22,9 @@ O objetivo principal deste projeto foi aplicar conceitos avançados de arquitetu
 
 ## Demonstração
 
-> Vídeo de demonstração em breve.
+<video src="https://github.com/user-attachments/assets/aa0eec39-bb2c-4583-bc0d-8a4b6b18d887" width="100%" autoplay loop muted playsinline></video>
+
+> Vídeo de demonstração.
 
 ## Funcionalidades
 
